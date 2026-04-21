@@ -1,0 +1,27 @@
+{
+  "type": "arcanebackpacks:upgrade_backpack",
+  "pattern": [
+    "ABA",
+    "ACA",
+    "DDD"
+  ],
+  "key": {
+    "A": "#c:gems/diamond",
+    "B": "#c:ingots/gold",
+    "C": "arcanebackpacks:goldbackpack",
+    "D": "#c:glass_blocks"
+  },
+  "result": {
+    "id": "arcanebackpacks:diamondbackpack"
+  },
+  "fabric:load_conditions": [
+    {
+      "backpack": "gold",
+      "condition": "arcanebackpacks:is_backpack_enabled"
+    },
+    {
+      "backpack": "diamond",
+      "condition": "arcanebackpacks:is_backpack_enabled"
+    }
+  ]
+}

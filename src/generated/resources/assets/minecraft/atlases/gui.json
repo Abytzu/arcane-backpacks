@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:gui/preview_frame"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:gui/icon_slot"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:gui/slot_highlight"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:gui/corners"
+    }
+  ]
+}

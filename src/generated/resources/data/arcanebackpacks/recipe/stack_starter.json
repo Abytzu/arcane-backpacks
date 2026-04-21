@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SPS",
+    "PGP",
+    "SPS"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "P": "minecraft:paper",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "arcanebackpacks:stack_starter",
+    "count": 1
+  }
+}

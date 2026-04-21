@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SIS",
+    "IUI",
+    "SIS"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "I": "minecraft:iron_ingot",
+    "U": "arcanebackpacks:stack_starter"
+  },
+  "result": {
+    "id": "arcanebackpacks:stack_tier_1",
+    "count": 1
+  }
+}

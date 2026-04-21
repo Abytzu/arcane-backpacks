@@ -1,0 +1,26 @@
+{
+  "type": "arcanebackpacks:upgrade_backpack",
+  "pattern": [
+    "ABA",
+    "ACA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:obsidian",
+    "B": "#c:gems/diamond",
+    "C": "arcanebackpacks:diamondbackpack"
+  },
+  "result": {
+    "id": "arcanebackpacks:obsidianbackpack"
+  },
+  "fabric:load_conditions": [
+    {
+      "backpack": "diamond",
+      "condition": "arcanebackpacks:is_backpack_enabled"
+    },
+    {
+      "backpack": "obsidian",
+      "condition": "arcanebackpacks:is_backpack_enabled"
+    }
+  ]
+}

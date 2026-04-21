@@ -1,0 +1,41 @@
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# IDE - IntelliJ
+.idea/
+*.ipr
+*.iws
+*.iml
+
+# IDE - Eclipse
+bin/
+*.launch
+.settings/
+.metadata/
+.classpath
+.project
+
+# IDE - VSCode
+.vscode/
+
+# macOS
+*.DS_Store
+
+# Minecraft run directories
+run/
+runs/
+run-data/
+
+# Build artifacts
+libs/
+lib/
+logs/
+
+# Other
+eclipse/
+repo/
+images/
+desktop.ini

@@ -1,0 +1,26 @@
+{
+  "type": "arcanebackpacks:upgrade_backpack",
+  "pattern": [
+    "ABA",
+    "ACA",
+    "AAA"
+  ],
+  "key": {
+    "A": "#c:ingots/gold",
+    "B": "#c:ingots/iron",
+    "C": "arcanebackpacks:ironbackpack"
+  },
+  "result": {
+    "id": "arcanebackpacks:goldbackpack"
+  },
+  "fabric:load_conditions": [
+    {
+      "backpack": "iron",
+      "condition": "arcanebackpacks:is_backpack_enabled"
+    },
+    {
+      "backpack": "gold",
+      "condition": "arcanebackpacks:is_backpack_enabled"
+    }
+  ]
+}

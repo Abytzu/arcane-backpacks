@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DUD",
+    "UTU",
+    "DUD"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "U": "minecraft:nautilus_shell",
+    "T": "arcanebackpacks:tank_upgrade"
+  },
+  "result": {
+    "id": "arcanebackpacks:tank_upgrade_2",
+    "count": 1
+  }
+}

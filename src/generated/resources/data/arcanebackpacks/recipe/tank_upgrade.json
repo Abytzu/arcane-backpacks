@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ENE",
+    "WCW",
+    "ENE"
+  ],
+  "key": {
+    "E": "minecraft:ender_pearl",
+    "N": "minecraft:nautilus_shell",
+    "W": "minecraft:water_bucket",
+    "C": "minecraft:cauldron"
+  },
+  "result": {
+    "id": "arcanebackpacks:tank_upgrade",
+    "count": 1
+  }
+}

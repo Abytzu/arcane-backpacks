@@ -1,0 +1,9 @@
+{
+  "parent": "arcanebackpacks:block/backpack_base",
+  "textures": {
+    "body": "arcanebackpacks:items/obsidianbackpack_body",
+    "strap": "arcanebackpacks:items/obsidianbackpack_strap",
+    "flap": "arcanebackpacks:items/obsidianbackpack_flap",
+    "particle": "arcanebackpacks:items/obsidianbackpack_body"
+  }
+}

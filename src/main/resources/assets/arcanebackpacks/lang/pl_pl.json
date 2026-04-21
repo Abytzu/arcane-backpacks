@@ -1,0 +1,13 @@
+{
+  "item.arcanebackpacks.basicbackpack": "Plecak",
+  "item.arcanebackpacks.ironbackpack": "Żelazny plecak",
+  "item.arcanebackpacks.copperbackpack": "Miedziany plecak",
+  "item.arcanebackpacks.silverbackpack": "Srebrny plecak",
+  "item.arcanebackpacks.goldbackpack": "Złoty plecak",
+  "item.arcanebackpacks.diamondbackpack": "Diamentowy Plecak",
+  "item.arcanebackpacks.obsidianbackpack": "Obsydianowy Plecak",
+  "gui.arcanebackpacks.title": "Nazwij plecak",
+  "gui.arcanebackpacks.name": "Nazwa plecaka:",
+  "key.category.arcanebackpacks.keys": "Arcane Backpacks",
+  "keys.arcanebackpacks.openbag": "Otwórz plecak"
+}

@@ -1,0 +1,26 @@
+{
+  "type": "arcanebackpacks:upgrade_backpack",
+  "pattern": [
+    "ABA",
+    "ACA",
+    "AAA"
+  ],
+  "key": {
+    "A": "#c:ingots/copper",
+    "B": "minecraft:leather",
+    "C": "arcanebackpacks:basicbackpack"
+  },
+  "result": {
+    "id": "arcanebackpacks:copperbackpack"
+  },
+  "fabric:load_conditions": [
+    {
+      "backpack": "basic",
+      "condition": "arcanebackpacks:is_backpack_enabled"
+    },
+    {
+      "backpack": "copper",
+      "condition": "arcanebackpacks:is_backpack_enabled"
+    }
+  ]
+}

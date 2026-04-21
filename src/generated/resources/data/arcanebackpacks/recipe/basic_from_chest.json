@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "CCC"
+  ],
+  "key": {
+    "A": "minecraft:stick",
+    "B": "#c:strings",
+    "C": "minecraft:leather",
+    "D": "#c:chests"
+  },
+  "result": {
+    "id": "arcanebackpacks:basicbackpack"
+  },
+  "fabric:load_conditions": [
+    {
+      "backpack": "basic",
+      "condition": "arcanebackpacks:is_backpack_enabled"
+    }
+  ]
+}

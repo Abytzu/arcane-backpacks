@@ -1,0 +1,13 @@
+{
+  "item.arcanebackpacks.basicbackpack": "Rucksack",
+  "item.arcanebackpacks.ironbackpack": "Eisenrucksack",
+  "item.arcanebackpacks.copperbackpack": "Kupferrucksack",
+  "item.arcanebackpacks.silverbackpack": "Silberrucksack",
+  "item.arcanebackpacks.goldbackpack": "Goldrucksack",
+  "item.arcanebackpacks.diamondbackpack": "Diamantrucksack",
+  "item.arcanebackpacks.obsidianbackpack": "Obsidianrucksack",
+  "gui.arcanebackpacks.title": "Name des Rucksacks",
+  "gui.arcanebackpacks.name": "Name des Rucksacks:",
+  "keys.arcanebackpacks.openbag": "Rucksack Öffnen",
+  "keys.category.arcanebackpacks": "Arcane Backpacks"
+}

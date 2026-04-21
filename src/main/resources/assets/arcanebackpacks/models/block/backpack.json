@@ -1,0 +1,112 @@
+{
+  "credit": "Arcane Backpacks by Abytzu",
+  "textures": {
+    "body":    "arcanebackpacks:items/basicbackpack",
+    "strap":   "arcanebackpacks:items/basicbackpack",
+    "buckle":  "arcanebackpacks:items/basicbackpack",
+    "particle": "arcanebackpacks:items/basicbackpack"
+  },
+  "elements": [
+    {
+      "__comment": "Main body",
+      "from": [3, 1, 4],
+      "to":   [13, 13, 14],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#body"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#body"},
+        "east":  {"uv": [0, 0, 16, 16], "texture": "#body"},
+        "west":  {"uv": [0, 0, 16, 16], "texture": "#body"},
+        "up":    {"uv": [0, 0, 16, 16], "texture": "#body"},
+        "down":  {"uv": [0, 0, 16, 16], "texture": "#body"}
+      }
+    },
+    {
+      "__comment": "Top flap",
+      "from": [3, 12, 3],
+      "to":   [13, 14, 14],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 4],  "texture": "#strap"},
+        "south": {"uv": [0, 0, 16, 4],  "texture": "#strap"},
+        "east":  {"uv": [0, 0, 4, 4],   "texture": "#strap"},
+        "west":  {"uv": [0, 0, 4, 4],   "texture": "#strap"},
+        "up":    {"uv": [0, 0, 16, 14], "texture": "#body"},
+        "down":  {"uv": [0, 0, 16, 14], "texture": "#strap"}
+      }
+    },
+    {
+      "__comment": "Left shoulder strap",
+      "from": [3, 10, 3],
+      "to":   [5, 14, 4],
+      "faces": {
+        "north": {"uv": [0, 0, 4, 8],  "texture": "#strap"},
+        "south": {"uv": [0, 0, 4, 8],  "texture": "#strap"},
+        "east":  {"uv": [0, 0, 2, 8],  "texture": "#strap"},
+        "west":  {"uv": [0, 0, 2, 8],  "texture": "#strap"},
+        "up":    {"uv": [0, 0, 4, 2],  "texture": "#strap"},
+        "down":  {"uv": [0, 0, 4, 2],  "texture": "#strap"}
+      }
+    },
+    {
+      "__comment": "Right shoulder strap",
+      "from": [11, 10, 3],
+      "to":   [13, 14, 4],
+      "faces": {
+        "north": {"uv": [0, 0, 4, 8],  "texture": "#strap"},
+        "south": {"uv": [0, 0, 4, 8],  "texture": "#strap"},
+        "east":  {"uv": [0, 0, 2, 8],  "texture": "#strap"},
+        "west":  {"uv": [0, 0, 2, 8],  "texture": "#strap"},
+        "up":    {"uv": [0, 0, 4, 2],  "texture": "#strap"},
+        "down":  {"uv": [0, 0, 4, 2],  "texture": "#strap"}
+      }
+    },
+    {
+      "__comment": "Top strap connector",
+      "from": [3, 13, 3],
+      "to":   [13, 14, 4],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 2], "texture": "#strap"},
+        "south": {"uv": [0, 0, 16, 2], "texture": "#strap"},
+        "up":    {"uv": [0, 0, 16, 2], "texture": "#strap"},
+        "down":  {"uv": [0, 0, 16, 2], "texture": "#strap"}
+      }
+    },
+    {
+      "__comment": "Buckle",
+      "from": [7, 11, 3],
+      "to":   [9, 13, 4.5],
+      "faces": {
+        "north": {"uv": [6, 4, 10, 8],  "texture": "#buckle"},
+        "south": {"uv": [6, 4, 10, 8],  "texture": "#buckle"},
+        "east":  {"uv": [0, 0, 2, 4],   "texture": "#buckle"},
+        "west":  {"uv": [0, 0, 2, 4],   "texture": "#buckle"},
+        "up":    {"uv": [6, 0, 10, 2],  "texture": "#buckle"},
+        "down":  {"uv": [6, 0, 10, 2],  "texture": "#buckle"}
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [0, 90, 0],
+      "translation": [0, 1.5, -2.75],
+      "scale": [0.375, 0.375, 0.375]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 135, 0],
+      "translation": [0, 4, 2],
+      "scale": [0.4, 0.4, 0.4]
+    },
+    "gui": {
+      "rotation": [30, 45, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.625, 0.625, 0.625]
+    },
+    "ground": {
+      "translation": [0, 3, 0],
+      "scale": [0.25, 0.25, 0.25]
+    },
+    "fixed": {
+      "rotation": [0, 180, 0],
+      "scale": [0.5, 0.5, 0.5]
+    }
+  }
+}

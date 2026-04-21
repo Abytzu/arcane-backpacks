@@ -1,0 +1,9 @@
+{
+  "parent": "arcanebackpacks:block/backpack_base",
+  "textures": {
+    "body": "arcanebackpacks:items/copperbackpack_body",
+    "strap": "arcanebackpacks:items/copperbackpack_strap",
+    "flap": "arcanebackpacks:items/copperbackpack_flap",
+    "particle": "arcanebackpacks:items/copperbackpack_body"
+  }
+}

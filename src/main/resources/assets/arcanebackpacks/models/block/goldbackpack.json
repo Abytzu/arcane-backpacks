@@ -1,0 +1,9 @@
+{
+  "parent": "arcanebackpacks:block/backpack_base",
+  "textures": {
+    "body": "arcanebackpacks:items/goldbackpack_body",
+    "strap": "arcanebackpacks:items/goldbackpack_strap",
+    "flap": "arcanebackpacks:items/goldbackpack_flap",
+    "particle": "arcanebackpacks:items/goldbackpack_body"
+  }
+}

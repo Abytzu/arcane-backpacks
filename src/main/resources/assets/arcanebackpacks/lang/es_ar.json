@@ -1,0 +1,11 @@
+{
+  "item.arcanebackpacks.basicbackpack": "Mochila de Cuero",
+  "item.arcanebackpacks.ironbackpack": "Mochila de Hierro",
+  "item.arcanebackpacks.copperbackpack": "Mochila de Cobre",
+  "item.arcanebackpacks.silverbackpack": "Mochila de Plata",
+  "item.arcanebackpacks.goldbackpack": "Mochila de Oro",
+  "item.arcanebackpacks.diamondbackpack": "Mochila de Diamante",
+  "item.arcanebackpacks.obsidianbackpack": "Mochila de Obsidiana",
+  "gui.arcanebackpacks.title": "Nombre de la Mochila",
+  "gui.arcanebackpacks.name": "Nombre de la Mochila:"
+}

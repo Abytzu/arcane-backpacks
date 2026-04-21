@@ -1,0 +1,13 @@
+{
+  "item.arcanebackpacks.basicbackpack": "Rugzak",
+  "item.arcanebackpacks.ironbackpack": "Ijzeren Rugzak",
+  "item.arcanebackpacks.copperbackpack": "Koperen Rugzak",
+  "item.arcanebackpacks.silverbackpack": "Zilveren Rugzak",
+  "item.arcanebackpacks.goldbackpack": "Gouden Rugzak",
+  "item.arcanebackpacks.diamondbackpack": "Diamanten Rugzak",
+  "item.arcanebackpacks.obsidianbackpack": "Obsidiaan Rugzak",
+  "gui.arcanebackpacks.title": "Rugzak Naam",
+  "gui.arcanebackpacks.name": "Rugzak Naam:",
+  "keys.arcanebackpacks.openbag": "Rugzak Openen",
+  "keys.category.arcanebackpacks": "Arcane Backpacks"
+}

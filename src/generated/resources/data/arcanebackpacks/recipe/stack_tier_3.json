@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DGD",
+    "GUG",
+    "DGD"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "G": "minecraft:gold_ingot",
+    "U": "arcanebackpacks:stack_tier_2"
+  },
+  "result": {
+    "id": "arcanebackpacks:stack_tier_3",
+    "count": 1
+  }
+}

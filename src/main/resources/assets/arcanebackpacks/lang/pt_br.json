@@ -1,0 +1,13 @@
+{
+  "item.arcanebackpacks.basicbackpack": "Mochila",
+  "item.arcanebackpacks.ironbackpack": "Mochila de Ferro",
+  "item.arcanebackpacks.copperbackpack": "Mochila de Cobre",
+  "item.arcanebackpacks.silverbackpack": "Mochila de Prata",
+  "item.arcanebackpacks.goldbackpack": "Mochila de Ouro",
+  "item.arcanebackpacks.diamondbackpack": "Mochila de Diamante",
+  "item.arcanebackpacks.obsidianbackpack": "Mochila de Obsidiana",
+  "gui.arcanebackpacks.title": "Nome da Mochila",
+  "gui.arcanebackpacks.name": "Nome da Mochila:",
+  "keys.arcanebackpacks.openbag": "Abrir Mochila",
+  "keys.category.arcanebackpacks": "Empacotar"
+}

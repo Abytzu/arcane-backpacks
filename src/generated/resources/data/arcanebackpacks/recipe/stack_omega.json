@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NSN",
+    "SUS",
+    "NSN"
+  ],
+  "key": {
+    "N": "minecraft:nether_star",
+    "S": "minecraft:netherite_ingot",
+    "U": "arcanebackpacks:stack_tier_4"
+  },
+  "result": {
+    "id": "arcanebackpacks:stack_omega",
+    "count": 1
+  }
+}

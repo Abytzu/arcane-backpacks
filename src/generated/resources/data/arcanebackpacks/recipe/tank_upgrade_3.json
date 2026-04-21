@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NSN",
+    "STS",
+    "NSN"
+  ],
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "S": "minecraft:nether_star",
+    "T": "arcanebackpacks:tank_upgrade_2"
+  },
+  "result": {
+    "id": "arcanebackpacks:tank_upgrade_3",
+    "count": 1
+  }
+}

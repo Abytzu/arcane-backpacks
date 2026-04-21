@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EPE",
+    "PHP",
+    "EPE"
+  ],
+  "key": {
+    "E": "minecraft:ender_pearl",
+    "P": "minecraft:paper",
+    "H": "minecraft:hopper"
+  },
+  "result": {
+    "id": "arcanebackpacks:refill_upgrade",
+    "count": 1
+  }
+}

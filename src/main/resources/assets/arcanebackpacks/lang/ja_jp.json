@@ -1,0 +1,11 @@
+{
+  "item.arcanebackpacks.basicbackpack": "バックパック",
+  "item.arcanebackpacks.ironbackpack": "鉄のバックパック",
+  "item.arcanebackpacks.copperbackpack": "銅のバックパック",
+  "item.arcanebackpacks.silverbackpack": "銀のバックパック",
+  "item.arcanebackpacks.goldbackpack": "金のバックパック",
+  "item.arcanebackpacks.diamondbackpack": "ダイヤのバックパック",
+  "item.arcanebackpacks.obsidianbackpack": "黒曜石のバックパック",
+  "gui.arcanebackpacks.title": "バックパック名",
+  "gui.arcanebackpacks.name": "バックパック名:"
+}

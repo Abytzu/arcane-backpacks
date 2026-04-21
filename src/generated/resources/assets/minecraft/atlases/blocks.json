@@ -1,0 +1,156 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/basicbackpack"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/goldbackpack"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/silverbackpack"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/ironbackpack"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/copperbackpack"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/diamondbackpack"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/obsidianbackpack"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/refill_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/tank_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/tank_upgrade_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/tank_upgrade_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/stack_starter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/stack_tier_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/stack_tier_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/stack_tier_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/stack_tier_4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/stack_omega"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/basicbackpack_strap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/ironbackpack_strap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/copperbackpack_strap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/goldbackpack_strap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/silverbackpack_strap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/diamondbackpack_strap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/obsidianbackpack_strap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/basicbackpack_body"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/basicbackpack_flap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/ironbackpack_body"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/ironbackpack_flap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/copperbackpack_body"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/copperbackpack_flap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/goldbackpack_body"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/goldbackpack_flap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/silverbackpack_body"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/silverbackpack_flap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/diamondbackpack_body"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/diamondbackpack_flap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/obsidianbackpack_body"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/obsidianbackpack_flap"
+    }
+  ]
+}

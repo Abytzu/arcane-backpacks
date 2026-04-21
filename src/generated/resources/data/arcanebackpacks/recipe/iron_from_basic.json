@@ -1,0 +1,26 @@
+{
+  "type": "arcanebackpacks:upgrade_backpack",
+  "pattern": [
+    "ABA",
+    "ACA",
+    "AAA"
+  ],
+  "key": {
+    "A": "#c:ingots/iron",
+    "B": "minecraft:leather",
+    "C": "arcanebackpacks:basicbackpack"
+  },
+  "result": {
+    "id": "arcanebackpacks:ironbackpack"
+  },
+  "fabric:load_conditions": [
+    {
+      "backpack": "basic",
+      "condition": "arcanebackpacks:is_backpack_enabled"
+    },
+    {
+      "backpack": "iron",
+      "condition": "arcanebackpacks:is_backpack_enabled"
+    }
+  ]
+}
