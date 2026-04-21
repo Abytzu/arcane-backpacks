@@ -114,5 +114,5 @@ MIT — see [LICENSE](LICENSE)
 
 ## Links
 
-- [Modrinth](https://modrinth.com/mod/abytzu-arcane-backpacks)
+- [Modrinth](https://modrinth.com/mod/arcane-backpacks)
 - [Issues](https://github.com/Abytzu/arcane-backpacks/issues)
