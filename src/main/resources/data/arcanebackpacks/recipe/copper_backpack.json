@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CLC",
+    "CBC",
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "L": "minecraft:leather",
+    "B": "arcanebackpacks:standard_backpack"
+  },
+  "result": {
+    "id": "arcanebackpacks:copper_backpack",
+    "count": 1
+  }
+}

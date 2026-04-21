@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "arcanebackpacks",
+  "version": "${version}",
+  "name": "Arcane Backpacks",
+  "description": "Tiered backpacks with custom names, icons, nested opening, and soulbound protection.",
+  "authors": ["Abytzu"],
+  "contact": {
+    "sources": "https://github.com/Abytzu/arcane-backpacks"
+  },
+  "license": "MIT",
+  "icon": "assets/arcanebackpacks/icon.png",
+
+  "environment": "*",
+
+  "entrypoints": {
+    "main": ["com.abytzu.arcanebackpacks.ArcaneBackpacks"],
+    "client": ["com.abytzu.arcanebackpacks.client.ArcaneBackpacksClient"],
+    "modmenu": ["com.abytzu.arcanebackpacks.client.config.ModMenuIntegration"]
+  },
+
+  "mixins": [],
+
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11"
+  },
+
+  "suggests": {
+    "trinkets": ">=3.11.0",
+    "modmenu": "*"
+  }
+}

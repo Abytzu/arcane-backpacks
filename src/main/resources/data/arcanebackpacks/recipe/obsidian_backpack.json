@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ODO",
+    "OBO",
+    "OOO"
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "D": "minecraft:diamond",
+    "B": "arcanebackpacks:diamond_backpack"
+  },
+  "result": {
+    "id": "arcanebackpacks:obsidian_backpack",
+    "count": 1
+  }
+}

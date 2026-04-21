@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "STS",
+    "LCL",
+    "LLL"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "T": "minecraft:string",
+    "L": "minecraft:leather",
+    "C": "#c:chests"
+  },
+  "result": {
+    "id": "arcanebackpacks:standard_backpack",
+    "count": 1
+  }
+}

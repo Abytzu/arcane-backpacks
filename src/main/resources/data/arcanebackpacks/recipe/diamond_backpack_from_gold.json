@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DGD",
+    "DBD"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "G": "minecraft:gold_ingot",
+    "B": "arcanebackpacks:gold_backpack"
+  },
+  "result": {
+    "id": "arcanebackpacks:diamond_backpack",
+    "count": 1
+  }
+}

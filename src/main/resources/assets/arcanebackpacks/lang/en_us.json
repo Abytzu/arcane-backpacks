@@ -1,0 +1,10 @@
+{
+  "item.arcanebackpacks.standard_backpack": "Standard Backpack",
+  "item.arcanebackpacks.iron_backpack": "Iron Backpack",
+  "item.arcanebackpacks.copper_backpack": "Copper Backpack",
+  "item.arcanebackpacks.gold_backpack": "Gold Backpack",
+  "item.arcanebackpacks.silver_backpack": "Silver Backpack",
+  "item.arcanebackpacks.diamond_backpack": "Diamond Backpack",
+  "item.arcanebackpacks.obsidian_backpack": "Obsidian Backpack",
+  "key.arcanebackpacks.open": "Open Backpack"
+}

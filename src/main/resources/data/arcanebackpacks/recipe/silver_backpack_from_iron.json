@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SBS",
+    "SSS"
+  ],
+  "key": {
+    "S": "#c:silver_ingots",
+    "B": "arcanebackpacks:iron_backpack"
+  },
+  "result": {
+    "id": "arcanebackpacks:silver_backpack",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:tags_populated",
+      "values": [
+        "c:silver_ingots"
+      ]
+    }
+  ]
+}

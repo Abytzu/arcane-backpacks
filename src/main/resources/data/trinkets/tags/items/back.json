@@ -1,0 +1,11 @@
+{
+  "values": [
+    "arcanebackpacks:standard_backpack",
+    "arcanebackpacks:iron_backpack",
+    "arcanebackpacks:copper_backpack",
+    "arcanebackpacks:gold_backpack",
+    "arcanebackpacks:silver_backpack",
+    "arcanebackpacks:diamond_backpack",
+    "arcanebackpacks:obsidian_backpack"
+  ]
+}

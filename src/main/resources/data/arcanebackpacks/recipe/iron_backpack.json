@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ILI",
+    "IBI",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "B": "arcanebackpacks:standard_backpack"
+  },
+  "result": {
+    "id": "arcanebackpacks:iron_backpack",
+    "count": 1
+  }
+}

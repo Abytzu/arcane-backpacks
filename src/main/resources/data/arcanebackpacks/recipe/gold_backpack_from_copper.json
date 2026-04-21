@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GCG",
+    "GBG",
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "C": "minecraft:copper_ingot",
+    "B": "arcanebackpacks:copper_backpack"
+  },
+  "result": {
+    "id": "arcanebackpacks:gold_backpack",
+    "count": 1
+  }
+}
