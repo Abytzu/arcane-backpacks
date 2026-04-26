@@ -23,5 +23,11 @@
   "arcanebackpacks.advancement.obsidian.title": "最大的背包",
   "arcanebackpacks.advancement.obsidian.description": "制造黑曜石背包",
   "keys.category.arcanebackpacks": "打包",
-  "itemGroup.arcanebackpacks": "打包"
+  "itemGroup.arcanebackpacks": "打包",
+  "item.arcanebackpacks.magnet_upgrade": "Magnet Upgrade",
+  "item.arcanebackpacks.void_upgrade": "Void Upgrade",
+  "arcanebackpacks.upgrade.magnet_upgrade.desc": "Pulls nearby items into the backpack",
+  "arcanebackpacks.upgrade.void_upgrade.desc": "Destroys items that overflow",
+  "item.arcanebackpacks.void_upgrade_advanced": "Advanced Void Upgrade",
+  "arcanebackpacks.upgrade.void_upgrade_advanced.desc": "16 filter slots, voids matching items"
 }

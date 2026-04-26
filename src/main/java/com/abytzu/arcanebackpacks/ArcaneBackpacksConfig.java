@@ -21,6 +21,12 @@ public class ArcaneBackpacksConfig {
     public boolean keepBackpacksOnDeath = false;
     public boolean canBackpacksBurn = true;
 
+    // Preview tooltip settings
+    public boolean previewEnabled    = true;
+    public boolean previewAlwaysOn   = false;
+    public boolean previewCompact    = false;
+    public int     previewMaxRowSize = 9;
+
     public boolean basicEnable = true;
     public int basicRows = 3;
     public int basicColumns = 9;

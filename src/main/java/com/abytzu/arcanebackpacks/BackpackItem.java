@@ -1,5 +1,7 @@
 package com.abytzu.arcanebackpacks;
 
+import com.abytzu.arcanebackpacks.ArcaneBackpacksConfig;
+
 import com.abytzu.arcanebackpacks.block.BackpackBlock;
 import com.abytzu.arcanebackpacks.block.BackpackBlockEntity;
 import com.abytzu.arcanebackpacks.upgrade.BackpackUpgrades;
@@ -38,6 +40,27 @@ public class BackpackItem extends Item {
             .packetCodec(PacketCodecs.VAR_INT)
             .build();
 
+    /** Void filter settings: filter slots + behavior options. */
+    public static final net.minecraft.component.ComponentType<com.abytzu.arcanebackpacks.upgrade.FilterSettings> FILTER_SETTINGS =
+        net.minecraft.component.ComponentType.<com.abytzu.arcanebackpacks.upgrade.FilterSettings>builder()
+            .codec(com.abytzu.arcanebackpacks.upgrade.FilterSettings.CODEC)
+            .packetCodec(com.abytzu.arcanebackpacks.upgrade.FilterSettings.PACKET_CODEC)
+            .build();
+
+    public static final net.minecraft.component.ComponentType<com.abytzu.arcanebackpacks.upgrade.VoidSettings> VOID_SETTINGS =
+        net.minecraft.component.ComponentType.<com.abytzu.arcanebackpacks.upgrade.VoidSettings>builder()
+            .codec(com.abytzu.arcanebackpacks.upgrade.VoidSettings.CODEC)
+            .packetCodec(com.abytzu.arcanebackpacks.upgrade.VoidSettings.PACKET_CODEC)
+            .build();
+
+    /** Snapshot of backpack contents for tooltip preview. Updated on bag close. */
+    public static final ComponentType<java.util.List<net.minecraft.item.ItemStack>> PREVIEW_ITEMS =
+        ComponentType.<java.util.List<net.minecraft.item.ItemStack>>builder()
+            .codec(net.minecraft.item.ItemStack.OPTIONAL_CODEC.listOf())
+            .packetCodec(net.minecraft.item.ItemStack.OPTIONAL_PACKET_CODEC.collect(
+                net.minecraft.network.codec.PacketCodecs.toList()))
+            .build();
+
     public static final ComponentType<ItemStack> ICON_ITEM =
         ComponentType.<ItemStack>builder()
             .codec(ItemStack.OPTIONAL_CODEC)
@@ -60,6 +83,8 @@ public class BackpackItem extends Item {
     }
 
     public final BackpackType type;
+
+    public BackpackType getType() { return this.type; }
 
     public BackpackItem(BackpackType type, Item.Settings settings) {
         super(settings.maxCount(1));
@@ -109,6 +134,10 @@ public class BackpackItem extends Item {
                     int idx = com.abytzu.arcanebackpacks.storage.BackpackStorageManager
                         .createInventoryIndex(type);
                     stack.set(BackpackItem.INVENTORY_ID, idx);
+                // Initialize empty preview immediately so tooltip works on first hover
+                if (!stack.contains(BackpackItem.PREVIEW_ITEMS)) {
+                    stack.set(BackpackItem.PREVIEW_ITEMS, java.util.List.of());
+                }
                 }
                 bpe.backpackStack = stack.copyWithCount(1);
                 bpe.markDirty();
@@ -123,7 +152,7 @@ public class BackpackItem extends Item {
         return ActionResult.SUCCESS;
     }
 
-    public void appendTooltip(ItemStack stack, Item.TooltipContext ctx, List<Text> tooltip, TooltipType flag) {
+    public void appendTooltip(ItemStack stack, TooltipContext ctx, List<Text> tooltip, TooltipType flag) {
         tooltip.add(Text.translatable("arcanebackpacks.backpacks.info.one",
             Text.literal(Integer.toString(this.type.getSlots())).formatted(Formatting.GOLD))
             .formatted(Formatting.AQUA));
@@ -134,6 +163,20 @@ public class BackpackItem extends Item {
                 .formatted(Formatting.AQUA));
 
         tooltip.add(Text.literal("Shift+Right-click to place").formatted(Formatting.GRAY));
+        tooltip.add(Text.literal("Shift-click in inventory to quick-transfer items").formatted(Formatting.DARK_GRAY));
+
+        // Preview hint — grid is rendered via getTooltipData() below the name,
+        // text lines from appendTooltip appear after the grid in 1.21.11
+        ArcaneBackpacksConfig previewCfg = ArcaneBackpacksConfig.get();
+        if (previewCfg.previewEnabled && stack.contains(PREVIEW_ITEMS)) {
+            java.util.List<ItemStack> preview = stack.get(PREVIEW_ITEMS);
+            if (preview != null && !preview.isEmpty()) {
+                tooltip.add(Text.literal("Contains " + preview.size() + " stack" + (preview.size() == 1 ? "" : "s"))
+                    .formatted(Formatting.DARK_AQUA));
+            } else if (!previewCfg.previewAlwaysOn) {
+                tooltip.add(Text.literal("Hold Shift to preview contents").formatted(Formatting.DARK_GRAY));
+            }
+        }
 
         if (UpgradeRegistry.UPGRADES_COMPONENT != null) {
             BackpackUpgrades upgrades = UpgradeRegistry.getUpgrades(stack);

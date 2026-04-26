@@ -96,7 +96,7 @@ public class UpgradeSlotInventory implements Inventory {
 
     /** Copy current tank data from the backpack onto a tank upgrade ItemStack,
      *  and write it as lore so every tooltip system (REI, JEI, vanilla) shows it. */
-    private void saveTankDataToStack(ItemStack tankUpgradeItem) {
+    public void saveTankDataToStack(ItemStack tankUpgradeItem) {
         if (ArcaneBackpacks.TANK_COMPONENT == null) return;
         BackpackTank tank = backpackStack.getOrDefault(
             ArcaneBackpacks.TANK_COMPONENT, com.abytzu.arcanebackpacks.tank.BackpackTank.EMPTY);
@@ -108,51 +108,8 @@ public class UpgradeSlotInventory implements Inventory {
             tankUpgradeItem.remove(ArcaneBackpacks.TANK_COMPONENT);
         }
 
-        // Write lore so REI and any tooltip system shows stored contents
-        writeTankLore(tankUpgradeItem, tank);
     }
 
-
-    private static void writeTankLore(ItemStack stack,
-                                      com.abytzu.arcanebackpacks.tank.BackpackTank tank) {
-        long waterMb = (tank.waterDroplets() * 1000)
-            / net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET;
-        long lavaMb  = (tank.lavaDroplets()  * 1000)
-            / net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET;
-        int  xp      = tank.xpPoints();
-
-        java.util.List<net.minecraft.text.Text> lore = new java.util.ArrayList<>();
-        lore.add(net.minecraft.text.Text.literal("Stored contents:")
-            .formatted(net.minecraft.util.Formatting.DARK_AQUA));
-        lore.add(fmtLine(" \u25cf Water: ", fmt(waterMb) + " mB",
-            waterMb > 0 ? net.minecraft.util.Formatting.AQUA
-                        : net.minecraft.util.Formatting.GRAY));
-        lore.add(fmtLine(" \u25cf Lava: ",  fmt(lavaMb)  + " mB",
-            lavaMb  > 0 ? net.minecraft.util.Formatting.GOLD
-                        : net.minecraft.util.Formatting.GRAY));
-        lore.add(fmtLine(" \u25cf XP: ",    fmt(xp)      + " XP",
-            xp      > 0 ? net.minecraft.util.Formatting.GREEN
-                        : net.minecraft.util.Formatting.GRAY));
-
-        stack.set(net.minecraft.component.DataComponentTypes.LORE,
-            new net.minecraft.component.type.LoreComponent(lore));
-    }
-
-    private static net.minecraft.text.Text fmtLine(String label, String value,
-                                                    net.minecraft.util.Formatting color) {
-        return net.minecraft.text.Text.literal(label)
-            .formatted(net.minecraft.util.Formatting.GRAY)
-            .append(net.minecraft.text.Text.literal(value).formatted(color));
-    }
-
-    private static String fmt(long n) {
-        if (n <= 0) return "0";
-        if (n >= 1_000_000) { long m=n/1_000_000,r=(n%1_000_000)/100_000;
-            return r==0?m+"M":m+"."+r+"M"; }
-        if (n >= 1_000) { long k=n/1_000,r=(n%1_000)/100;
-            return r==0?k+"k":k+"."+r+"k"; }
-        return String.valueOf(n);
-    }
 
     /** Returns true if stack is any tier of tank upgrade. */
     private static boolean isTankUpgrade(ItemStack stack) {
@@ -259,6 +216,11 @@ public class UpgradeSlotInventory implements Inventory {
         if (stack.getItem() == UpgradeRegistry.TANK_UPGRADE)     return UpgradeType.TANK_UPGRADE;
         if (stack.getItem() == UpgradeRegistry.TANK_UPGRADE_2)   return UpgradeType.TANK_UPGRADE_2;
         if (stack.getItem() == UpgradeRegistry.TANK_UPGRADE_3)   return UpgradeType.TANK_UPGRADE_3;
+        if (stack.getItem() == UpgradeRegistry.MAGNET_UPGRADE)   return UpgradeType.MAGNET_UPGRADE;
+        if (stack.getItem() == UpgradeRegistry.VOID_UPGRADE)     return UpgradeType.VOID_UPGRADE;
+        if (stack.getItem() == UpgradeRegistry.VOID_UPGRADE_ADVANCED)    return UpgradeType.VOID_UPGRADE_ADVANCED;
+        if (stack.getItem() == UpgradeRegistry.FILTER_UPGRADE)           return UpgradeType.FILTER_UPGRADE;
+        if (stack.getItem() == UpgradeRegistry.FILTER_UPGRADE_ADVANCED)  return UpgradeType.FILTER_UPGRADE_ADVANCED;
         return null;
     }
 }

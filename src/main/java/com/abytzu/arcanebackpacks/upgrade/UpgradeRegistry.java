@@ -31,6 +31,11 @@ public class UpgradeRegistry {
     public static TankUpgradeItem TANK_UPGRADE;
     public static TankUpgradeItem TANK_UPGRADE_2;
     public static TankUpgradeItem TANK_UPGRADE_3;
+    public static UpgradeItem MAGNET_UPGRADE;
+    public static UpgradeItem FILTER_UPGRADE;
+    public static UpgradeItem FILTER_UPGRADE_ADVANCED;
+    public static UpgradeItem VOID_UPGRADE;
+    public static UpgradeItem VOID_UPGRADE_ADVANCED;
 
     public static void register() {
         UPGRADES_COMPONENT = Registry.register(
@@ -62,6 +67,17 @@ public class UpgradeRegistry {
             "arcanebackpacks.upgrade.tank_upgrade_2.desc");
         TANK_UPGRADE_3 = registerTankItem("tank_upgrade_3",
             "arcanebackpacks.upgrade.tank_upgrade_3.desc");
+        MAGNET_UPGRADE  = registerItem("magnet_upgrade",
+            "arcanebackpacks.upgrade.magnet_upgrade.desc");
+        VOID_UPGRADE    = registerItem("void_upgrade",
+            "arcanebackpacks.upgrade.void_upgrade.desc");
+        VOID_UPGRADE_ADVANCED = registerItem("void_upgrade_advanced",
+            "arcanebackpacks.upgrade.void_upgrade_advanced.desc");
+
+        FILTER_UPGRADE = registerItem("filter_upgrade",
+            "arcanebackpacks.upgrade.filter_upgrade.desc");
+        FILTER_UPGRADE_ADVANCED = registerItem("filter_upgrade_advanced",
+            "arcanebackpacks.upgrade.filter_upgrade_advanced.desc");
     }
 
     private static UpgradeItem registerItem(String id, String descKey) {
@@ -108,6 +124,15 @@ public class UpgradeRegistry {
                     || u.has(UpgradeType.TANK_UPGRADE_3))
                 return false;
         }
+        // Void upgrades are mutually exclusive
+        if (type == UpgradeType.FILTER_UPGRADE || type == UpgradeType.FILTER_UPGRADE_ADVANCED) {
+            if (u.has(UpgradeType.FILTER_UPGRADE) || u.has(UpgradeType.FILTER_UPGRADE_ADVANCED))
+                return false;
+        }
+        if (type == UpgradeType.VOID_UPGRADE || type == UpgradeType.VOID_UPGRADE_ADVANCED) {
+            if (u.has(UpgradeType.VOID_UPGRADE) || u.has(UpgradeType.VOID_UPGRADE_ADVANCED))
+                return false;
+        }
         return !u.has(type);
     }
 
@@ -123,6 +148,11 @@ public class UpgradeRegistry {
             case TANK_UPGRADE     -> TANK_UPGRADE;
             case TANK_UPGRADE_2   -> TANK_UPGRADE_2;
             case TANK_UPGRADE_3   -> TANK_UPGRADE_3;
+            case MAGNET_UPGRADE   -> MAGNET_UPGRADE;
+            case VOID_UPGRADE     -> VOID_UPGRADE;
+            case VOID_UPGRADE_ADVANCED -> VOID_UPGRADE_ADVANCED;
+            case FILTER_UPGRADE         -> FILTER_UPGRADE;
+            case FILTER_UPGRADE_ADVANCED -> FILTER_UPGRADE_ADVANCED;
         };
     }
 

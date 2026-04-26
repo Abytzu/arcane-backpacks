@@ -63,6 +63,11 @@ public class ArcaneBackpacksCommon {
                         inventory.bagsInThisBag, inventory.bagsThisBagIsIn, inventory.layer, liveStack2, blockPos);
                 }
             });
+            // Send real (uncapped) counts to client for preview tooltip
+            java.util.List<net.minecraft.item.ItemStack> stacks = new java.util.ArrayList<>();
+            for (int i = 0; i < inventory.size(); i++) stacks.add(inventory.getStack(i));
+            ArcaneBackpacks.CHANNEL.sendToPlayer(serverPlayer,
+                new com.abytzu.arcanebackpacks.packets.PacketInventorySync(finalIndex, stacks));
         }
     }
 

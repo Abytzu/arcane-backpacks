@@ -1,13 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "NSN",
-    "STS",
-    "NSN"
+    "DAD",
+    "ATA",
+    "DAD"
   ],
   "key": {
-    "N": "minecraft:netherite_ingot",
-    "S": "minecraft:nether_star",
+    "D": "minecraft:diamond_block",
+    "A": "minecraft:amethyst_shard",
     "T": "arcanebackpacks:tank_upgrade_2"
   },
   "result": {

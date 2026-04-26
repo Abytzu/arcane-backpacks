@@ -34,6 +34,7 @@ public class BackpackContainer extends ScreenHandler {
     public static final int MAX_UPGRADE_SLOTS = 7;
     /** Actual number of upgrade slots for this backpack (from config). */
     public final int upgradeSlotCount;
+    private UpgradeSlotInventory upgradeInventory;
     /** Index of first upgrade slot in this.slots list. */
     public final int upgradeSlotStart;
 
@@ -145,6 +146,7 @@ public class BackpackContainer extends ScreenHandler {
         UpgradeSlotInventory upgradeInv = UpgradeRegistry.UPGRADES_COMPONENT != null
             ? new UpgradeSlotInventory(backpackStack, bagSlot, player, upgradeSlotCount, finalDirtyCallback)
             : null;
+        this.upgradeInventory = upgradeInv;
 
         for (int i = 0; i < upgradeSlotCount; i++) {
             final int slotIndex = i;
@@ -155,6 +157,13 @@ public class BackpackContainer extends ScreenHandler {
                     i, ux, uy + i * 22) {
                 @Override
                 public boolean canInsert(ItemStack stack) {
+                    // Filter upgrade (ALL scope): block disallowed items
+                    com.abytzu.arcanebackpacks.upgrade.FilterSettings fs =
+                        backpackStack.getOrDefault(
+                            com.abytzu.arcanebackpacks.BackpackItem.FILTER_SETTINGS, null);
+                    if (fs != null
+                            && fs.scope() == com.abytzu.arcanebackpacks.upgrade.FilterSettings.FilterScope.ALL
+                            && !fs.allows(stack)) return false;
                     return finalInv != null && finalInv.isValidForSlot(slotIndex, stack);
                 }
                 @Override
@@ -181,6 +190,12 @@ public class BackpackContainer extends ScreenHandler {
                     return ItemStack.EMPTY;
             } else if (index >= upgradeSlotStart) {
                 // Upgrade slot → player inventory
+                // Save tank data onto the item BEFORE insertItem splits/copies it,
+                // so the resulting copy in the player's inventory retains the component.
+                if (this.upgradeInventory != null
+                        && stack.getItem() instanceof com.abytzu.arcanebackpacks.upgrade.TankUpgradeItem) {
+                    this.upgradeInventory.saveTankDataToStack(stack);
+                }
                 if (!this.insertItem(stack, bpSlots, bpSlots + 36, true))
                     return ItemStack.EMPTY;
             } else {
@@ -215,6 +230,57 @@ public class BackpackContainer extends ScreenHandler {
 
     @Override
     public boolean canUse(PlayerEntity player) { return true; }
+
+    @Override
+    public void onClosed(PlayerEntity player) {
+        super.onClosed(player);
+        // Send real counts to client for accurate preview tooltip
+        if (player instanceof net.minecraft.server.network.ServerPlayerEntity sp) {
+            java.util.List<net.minecraft.item.ItemStack> stacks = new java.util.ArrayList<>();
+            for (int i = 0; i < this.inventory.size(); i++) stacks.add(this.inventory.getStack(i));
+            com.abytzu.arcanebackpacks.ArcaneBackpacks.CHANNEL.sendToPlayer(sp,
+                new com.abytzu.arcanebackpacks.packets.PacketInventorySync(
+                    this.inventory.getInventoryIndex(), stacks));
+        }
+    }
+
+    /** Writes current inventory contents as a preview component on the backpack ItemStack. */
+    public void updatePreviewSnapshot(PlayerEntity player) {
+        if (player.getEntityWorld().isClient()) return;
+        // Get the backpack stack to update
+        ItemStack backpackStack = null;
+        if (blockPos != null) {
+            if (player.getEntityWorld().getBlockEntity(blockPos)
+                    instanceof com.abytzu.arcanebackpacks.block.BackpackBlockEntity bpe)
+                backpackStack = bpe.backpackStack;
+        } else if (bagSlot >= 0 && bagSlot < player.getInventory().size()) {
+            backpackStack = player.getInventory().getStack(bagSlot);
+        } else {
+            // Trinket slot
+            try {
+                var opt = dev.emi.trinkets.api.TrinketsApi.getTrinketComponent(player);
+                if (opt.isPresent()) {
+                    for (var pair : opt.get().getAllEquipped()) {
+                        if (pair.getRight().getItem() instanceof com.abytzu.arcanebackpacks.BackpackItem) {
+                            backpackStack = pair.getRight();
+                            break;
+                        }
+                    }
+                }
+            } catch (Exception ignored) {}
+        }
+        if (backpackStack == null || backpackStack.isEmpty()) return;
+
+        // Collect non-empty stacks (up to 54 for performance)
+        // Cap count at 99 — ItemStack codec enforces [1;99] range
+        java.util.List<ItemStack> preview = new java.util.ArrayList<>();
+        for (int i = 0; i < inventory.size() && preview.size() < 54; i++) {
+            ItemStack s = inventory.getStack(i);
+            if (!s.isEmpty()) preview.add(s.copyWithCount(Math.min(s.getCount(), 99)));
+        }
+        backpackStack.set(com.abytzu.arcanebackpacks.BackpackItem.PREVIEW_ITEMS,
+            java.util.Collections.unmodifiableList(preview));
+    }
 
     /** Dummy inventory used on client side before UpgradeRegistry initializes. */
     private static class DummyUpgradeInventory implements net.minecraft.inventory.Inventory {

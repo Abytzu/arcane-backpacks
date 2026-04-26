@@ -151,6 +151,26 @@
     {
       "type": "minecraft:single",
       "resource": "arcanebackpacks:items/obsidianbackpack_flap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/magnet_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/void_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/void_upgrade_advanced"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/filter_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arcanebackpacks:items/filter_upgrade_advanced"
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DGD",
+    "GFG",
+    "DGD"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "G": "minecraft:gold_ingot",
+    "F": "arcanebackpacks:filter_upgrade"
+  },
+  "result": {
+    "id": "arcanebackpacks:filter_upgrade_advanced",
+    "count": 1
+  }
+}

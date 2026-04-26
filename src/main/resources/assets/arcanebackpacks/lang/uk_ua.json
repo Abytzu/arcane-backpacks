@@ -23,5 +23,11 @@
   "arcanebackpacks.advancement.obsidian_backpack.title": "Найбільший з усіх",
   "arcanebackpacks.advancement.basic_backpack.description": "Створіть рюкзак",
   "item.arcanebackpacks.obsidianbackpack": "Обсидіановий рюкзак",
-  "arcanebackpacks.advancement.obsidian_backpack.description": "Створіть обсидіановий рюкзак"
+  "arcanebackpacks.advancement.obsidian_backpack.description": "Створіть обсидіановий рюкзак",
+  "item.arcanebackpacks.magnet_upgrade": "Magnet Upgrade",
+  "item.arcanebackpacks.void_upgrade": "Void Upgrade",
+  "arcanebackpacks.upgrade.magnet_upgrade.desc": "Pulls nearby items into the backpack",
+  "arcanebackpacks.upgrade.void_upgrade.desc": "Destroys items that overflow",
+  "item.arcanebackpacks.void_upgrade_advanced": "Advanced Void Upgrade",
+  "arcanebackpacks.upgrade.void_upgrade_advanced.desc": "16 filter slots, voids matching items"
 }

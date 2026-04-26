@@ -7,9 +7,14 @@
     "ItemEntityMixin",
     "PlayerMixin",
     "ServerLevelMixin",
-    "ServerPlayerMixin"
+    "ServerPlayerMixin",
+    "ItemEntityPickupAccessor",
+    "DrawContextMixin"
   ],
-  "client": [],
+  "client": [
+    "HandledScreenMixin",
+    "HandledScreenTooltipMixin"
+  ],
   "server": [],
   "injectors": {
     "defaultRequire": 1

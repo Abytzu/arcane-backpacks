@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WGW",
+    "GCG",
+    "WGW"
+  ],
+  "key": {
+    "W": "minecraft:wheat",
+    "G": "minecraft:golden_carrot",
+    "C": "minecraft:cooked_beef"
+  },
+  "result": {
+    "id": "arcanebackpacks:feeding_upgrade",
+    "count": 1
+  }
+}

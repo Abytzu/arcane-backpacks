@@ -35,7 +35,10 @@ public class UpgradeScreen extends Screen {
         new UpgradeRow(UpgradeType.STACK_TIER_3,  "arcanebackpacks.upgrade.stack_tier_3"),
         new UpgradeRow(UpgradeType.STACK_TIER_4,  "arcanebackpacks.upgrade.stack_tier_4"),
         new UpgradeRow(UpgradeType.STACK_OMEGA,   "arcanebackpacks.upgrade.stack_omega"),
-        new UpgradeRow(UpgradeType.REFILL_UPGRADE,"arcanebackpacks.upgrade.refill_upgrade"),
+        new UpgradeRow(UpgradeType.REFILL_UPGRADE,  "arcanebackpacks.upgrade.refill_upgrade"),
+        new UpgradeRow(UpgradeType.MAGNET_UPGRADE,  "arcanebackpacks.upgrade.magnet_upgrade"),
+        new UpgradeRow(UpgradeType.VOID_UPGRADE,    "arcanebackpacks.upgrade.void_upgrade"),
+        new UpgradeRow(UpgradeType.VOID_UPGRADE_ADVANCED, "arcanebackpacks.upgrade.void_upgrade_advanced"),
     };
 
     public UpgradeScreen(Hand hand) {

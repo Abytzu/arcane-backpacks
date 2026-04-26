@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NSN",
+    "SOS",
+    "NSN"
+  ],
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "S": "arcanebackpacks:void_upgrade",
+    "O": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "arcanebackpacks:void_upgrade_advanced",
+    "count": 1
+  }
+}

@@ -26,6 +26,15 @@ public class BackpackSlot extends Slot {
 
     @Override
     public boolean canInsert(ItemStack stack) {
+        // Filter upgrade (ALL scope) check
+        ItemStack bp = findBackpackStack();
+        if (!bp.isEmpty()) {
+            com.abytzu.arcanebackpacks.upgrade.FilterSettings fs =
+                bp.getOrDefault(com.abytzu.arcanebackpacks.BackpackItem.FILTER_SETTINGS, null);
+            if (fs != null
+                    && fs.scope() == com.abytzu.arcanebackpacks.upgrade.FilterSettings.FilterScope.ALL
+                    && !fs.allows(stack)) return false;
+        }
         return backpackInv.isItemValid(stack);
     }
 

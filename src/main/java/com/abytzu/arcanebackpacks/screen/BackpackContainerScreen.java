@@ -5,6 +5,9 @@ import com.abytzu.arcanebackpacks.ArcaneBackpacks;
 import com.abytzu.arcanebackpacks.BackpackItem;
 import com.abytzu.arcanebackpacks.BackpackType;
 import com.abytzu.arcanebackpacks.ArcaneBackpacksConfig;
+import com.abytzu.arcanebackpacks.client.PreviewCache;
+import com.abytzu.arcanebackpacks.client.BackpackTooltipComponent;
+import com.abytzu.arcanebackpacks.client.BackpackTooltipData;
 import com.abytzu.arcanebackpacks.packets.PacketTankInteract;
 import com.abytzu.arcanebackpacks.tank.BackpackTank;
 import com.abytzu.arcanebackpacks.upgrade.UpgradeType;
@@ -38,11 +41,14 @@ public class BackpackContainerScreen extends HandledScreen<BackpackContainer> {
     private int titleScreenX, titleScreenY, titleW;
     // Sidebar screen coords (computed in init)
     private int sidebarScreenX, sidebarScreenY, sidebarTankY;
+    /** Set every render frame — true when mouse is over the filter/void button. */
+    private boolean filterBtnHovered = false;
+    private boolean voidBtnHovered   = false;
 
 
     /** Gets the backpack ItemStack for tank panel rendering/clicking.
      *  Handles inventory slot, placed block, and trinket slot. */
-    private net.minecraft.item.ItemStack getBackpackForTank() {
+    public net.minecraft.item.ItemStack getBackpackForTank() {
         if (this.handler.blockPos != null) {
             // For placed blocks: read from the world block entity (kept in sync via toUpdatePacket)
             // This reflects tank changes immediately without needing to reopen
@@ -94,6 +100,13 @@ public class BackpackContainerScreen extends HandledScreen<BackpackContainer> {
     @Override
     protected void init() {
         super.init();
+        // Populate preview cache immediately on open
+        BackpackContainer c = this.handler;
+        if (c != null && c.inventory != null) {
+            java.util.List<net.minecraft.item.ItemStack> snap = new java.util.ArrayList<>();
+            for (int i = 0; i < c.inventory.size(); i++) snap.add(c.inventory.getStack(i).copy());
+            PreviewCache.put(c.inventory.getInventoryIndex(), snap);
+        }
         int bgX = (this.width  - this.backgroundWidth)  / 2;
         int bgY = (this.height - this.backgroundHeight) / 2;
 
@@ -116,24 +129,125 @@ public class BackpackContainerScreen extends HandledScreen<BackpackContainer> {
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         this.renderBackground(ctx, mouseX, mouseY, delta);
         super.render(ctx, mouseX, mouseY, delta);
+        // Draw formatted counts AFTER all 3D item rendering — clean 2D GL state
+        renderFormattedCounts(ctx);
         renderSidebarOverlay(ctx, mouseX, mouseY);
         renderTankPanel(ctx, mouseX, mouseY);
         renderTitleOverlay(ctx, mouseX, mouseY);
         this.drawMouseoverTooltip(ctx, mouseX, mouseY);
     }
 
+
+    private void renderFormattedCounts(net.minecraft.client.gui.DrawContext ctx) {
+        boolean shift = com.abytzu.arcanebackpacks.ArcaneBackpacksClient.SHIFT_HELD;
+        int bpSlots = this.handler.type.getSlots();
+        for (int i = 0; i < bpSlots && i < this.handler.slots.size(); i++) {
+            net.minecraft.screen.slot.Slot slot = this.handler.slots.get(i);
+            net.minecraft.item.ItemStack stack = slot.getStack();
+            int count = stack.getCount();
+            if (stack.isEmpty() || count <= 999) continue;
+            String label = shift ? String.valueOf(count) : fmtCount(count);
+            int sx = this.x + slot.x, sy = this.y + slot.y;
+            int tw = this.textRenderer.getWidth(label);
+            ctx.drawText(this.textRenderer, label, sx + 16 - tw + 1, sy + 10, 0xFF000000, false);
+            ctx.drawText(this.textRenderer, label, sx + 16 - tw,     sy + 9,  0xFFFFFFFF, false);
+        }
+    }
+
+    @Override
+    protected void drawSlot(net.minecraft.client.gui.DrawContext ctx,
+                            net.minecraft.screen.slot.Slot slot, int mouseX, int mouseY) {
+        net.minecraft.item.ItemStack stack = slot.getStack();
+        int realCount = stack.getCount();
+        if (realCount > 999) stack.setCount(1); // suppress default count
+        super.drawSlot(ctx, slot, mouseX, mouseY);
+        if (realCount > 999) stack.setCount(realCount); // restore immediately
+    }
+
+    private static String fmtCount(int n) {
+        if (n >= 1_000_000) return (n / 1_000_000) + "M";
+        return (n / 1_000) + "k";
+    }
+
     /** Draws upgrade slot labels and hover tooltips. */
     private void renderSidebarOverlay(DrawContext ctx, int mouseX, int mouseY) {
         if (UpgradeRegistry.UPGRADES_COMPONENT == null) return;
+
+        // Sidebar buttons — each only visible when its upgrade is installed
+        boolean hasFilter = hasFilterUpgrade();
+        boolean hasVoidBtn = hasVoidUpgrade();
+
+        // Filter button: at -32 alone, or -56 when void button also present
+        if (hasFilter) {
+            int fbX = sidebarScreenX - 3;
+            int fbY = hasVoidBtn ? sidebarScreenY - 56 : sidebarScreenY - 32;
+            int fbW = 24, fbH = 20;
+            boolean fbHov = mouseX >= fbX && mouseX < fbX + fbW && mouseY >= fbY && mouseY < fbY + fbH;
+            this.filterBtnHovered = fbHov;
+            ctx.fill(fbX, fbY, fbX+fbW, fbY+fbH, 0xFF2C2C2C);
+            ctx.fill(fbX, fbY, fbX+fbW, fbY+1,   fbHov ? 0xFF88AAFF : 0xFF888888);
+            ctx.fill(fbX, fbY, fbX+1,   fbY+fbH, fbHov ? 0xFF88AAFF : 0xFF888888);
+            ctx.fill(fbX, fbY+fbH-1, fbX+fbW, fbY+fbH, 0xFF444444);
+            ctx.fill(fbX+fbW-1, fbY, fbX+fbW, fbY+fbH, 0xFF444444);
+            boolean isAdv = hasFilterUpgradeAdvanced();
+            net.minecraft.item.ItemStack filterIcon = isAdv
+                ? new net.minecraft.item.ItemStack(UpgradeRegistry.FILTER_UPGRADE_ADVANCED)
+                : new net.minecraft.item.ItemStack(UpgradeRegistry.FILTER_UPGRADE);
+            ctx.drawItem(filterIcon, fbX + 4, fbY + 2);
+            if (fbHov) ctx.drawTooltip(textRenderer,
+                Text.literal("Configure Item Filter").formatted(Formatting.AQUA), mouseX, mouseY);
+        }
+
+        if (hasVoidBtn) {
+            int vbX = sidebarScreenX - 3;
+            int vbY = sidebarScreenY - 32; // always at -32
+            int vbW = 24;
+            int vbH = 20;
+            boolean vbHov = mouseX >= vbX && mouseX < vbX + vbW
+                         && mouseY >= vbY && mouseY < vbY + vbH;
+            this.voidBtnHovered = vbHov;
+            // Button background
+            ctx.fill(vbX,       vbY,       vbX+vbW, vbY+vbH, 0xFF2C2C2C);
+            ctx.fill(vbX,       vbY,       vbX+vbW, vbY+1,   vbHov ? 0xFFDD88FF : 0xFF888888);
+            ctx.fill(vbX,       vbY,       vbX+1,   vbY+vbH, vbHov ? 0xFFDD88FF : 0xFF888888);
+            ctx.fill(vbX,       vbY+vbH-1, vbX+vbW, vbY+vbH, 0xFF444444);
+            ctx.fill(vbX+vbW-1, vbY,       vbX+vbW, vbY+vbH, 0xFF444444);
+            // Draw the void upgrade item as the icon (centered in button)
+            boolean isAdvanced = false;
+            for (int si = 0; si < this.handler.upgradeSlotCount; si++) {
+                if (this.handler.upgradeSlotStart + si >= this.handler.slots.size()) continue;
+                net.minecraft.item.ItemStack us = this.handler.slots.get(this.handler.upgradeSlotStart + si).getStack();
+                if (us.getItem() == UpgradeRegistry.VOID_UPGRADE_ADVANCED) { isAdvanced = true; break; }
+            }
+            net.minecraft.item.ItemStack iconStack = isAdvanced
+                ? new net.minecraft.item.ItemStack(UpgradeRegistry.VOID_UPGRADE_ADVANCED)
+                : new net.minecraft.item.ItemStack(UpgradeRegistry.VOID_UPGRADE);
+            ctx.drawItem(iconStack, vbX + 4, vbY + 2);
+            if (vbHov) {
+                ctx.drawTooltip(textRenderer,
+                    Text.literal("Configure Void Filter").formatted(Formatting.LIGHT_PURPLE),
+                    mouseX, mouseY);
+            }
+        } // end hasVoidBtn
 
         int slotCount = this.handler.upgradeSlotCount;
         for (int i = 0; i < slotCount; i++) {
             int sy = sidebarScreenY + i * 22;
 
-            // Small slot number label above each slot
-            ctx.drawText(this.textRenderer,
-                Text.literal(String.valueOf(i + 1)).formatted(Formatting.DARK_GRAY),
-                sidebarScreenX + 6, sy - 8, 0x888888, false);
+            // Void upgrade slot — show configure button (gear icon area)
+            if (this.handler.upgradeSlotStart + i < this.handler.slots.size()) {
+                net.minecraft.item.ItemStack upgradeStack =
+                    this.handler.slots.get(this.handler.upgradeSlotStart + i).getStack();
+                com.abytzu.arcanebackpacks.upgrade.BackpackUpgrades up =
+                    UpgradeRegistry.getUpgrades(getBackpackItemStack());
+                boolean hasVoid = up.has(com.abytzu.arcanebackpacks.upgrade.UpgradeType.VOID_UPGRADE)
+                    || up.has(com.abytzu.arcanebackpacks.upgrade.UpgradeType.VOID_UPGRADE_ADVANCED);
+                if (hasVoid && !upgradeStack.isEmpty()
+                        && (upgradeStack.getItem() == UpgradeRegistry.VOID_UPGRADE
+                            || upgradeStack.getItem() == UpgradeRegistry.VOID_UPGRADE_ADVANCED)) {
+                    // (Void Filter button is now at the top of the GUI)
+                }
+            }
 
             // Only show tooltip for empty slots
             boolean slotEmpty = (this.handler.upgradeSlotStart + i >= this.handler.slots.size())
@@ -145,10 +259,19 @@ public class BackpackContainerScreen extends HandledScreen<BackpackContainer> {
                 lines.add(Text.literal("Accepts any upgrade:").formatted(Formatting.GRAY));
                 lines.add(Text.literal("• Stack: Starter/T1/T2/T3/T4/Omega (stackable)").formatted(Formatting.DARK_GRAY));
                 lines.add(Text.literal("• Refill  • Tank I/II/III").formatted(Formatting.DARK_GRAY));
+                lines.add(Text.literal("• Magnet  • Void / Advanced Void").formatted(Formatting.DARK_GRAY));
+                lines.add(Text.literal("• Filter  • Advanced Filter").formatted(Formatting.DARK_GRAY));
                 lines.add(Text.literal("Multiple stack upgrades allowed per backpack.").formatted(Formatting.DARK_GRAY));
                 ctx.drawTooltip(this.textRenderer, lines, mouseX, mouseY);
             }
         }
+    }
+
+    /** Returns the backpack ItemStack this screen is for. */
+    private net.minecraft.item.ItemStack getBackpackItemStack() {
+        if (this.handler.bagSlot >= 0 && this.client != null && this.client.player != null)
+            return this.client.player.getInventory().getStack(this.handler.bagSlot);
+        return net.minecraft.item.ItemStack.EMPTY;
     }
 
     private void renderTitleOverlay(DrawContext ctx, int mouseX, int mouseY) {
@@ -183,10 +306,11 @@ public class BackpackContainerScreen extends HandledScreen<BackpackContainer> {
 
         // Sidebar panel background
         int panelX = sidebarScreenX - 4;
-        int panelY = sidebarScreenY - 12;
-        int panelW = 26;
         int slotCountForPanel = this.handler.upgradeSlotCount;
-        int panelH = slotCountForPanel * 22 + 14;
+        // Align panel top with chest panel top (bgY), bottom just below last slot
+        int panelY = y;  // y == bgY
+        int panelW = 26;
+        int panelH = (sidebarScreenY - y) + slotCountForPanel * 22 + 6;
         ctx.fill(panelX,       panelY,       panelX + panelW, panelY + panelH, 0xFF2C2C2C);
         ctx.fill(panelX,       panelY,       panelX + panelW, panelY + 1,      0xFF888888); // top
         ctx.fill(panelX,       panelY + panelH - 1, panelX + panelW, panelY + panelH, 0xFF444444); // bot
@@ -219,18 +343,14 @@ public class BackpackContainerScreen extends HandledScreen<BackpackContainer> {
     // ── Input ──────────────────────────────────────────────────────────────
 
     /**
-     * Override click-outside check so sidebar slot clicks aren't treated as "drop item".
-     * HandledScreen calls isClickOutsideBounds(mouseX, mouseY, bgX, bgY) and if true,
-     * drops the held item. We return false when the click is within the sidebar.
+     * Any click to the left of the background is in our sidebar — not outside bounds.
      */
     @Override
     public boolean isClickOutsideBounds(double mx, double my, int bgX, int bgY) {
-        // If click is within our sidebar area, it's NOT outside bounds
-        // Sidebar: upgrade slots + 3-bar tank panel further left
-        int totalBarsW = 10 * 3 + 3 * 2; // barW*3 + barGap*2
-        boolean inSidebar = mx >= sidebarScreenX - totalBarsW - 8 && mx < sidebarScreenX + 22
-                         && my >= sidebarScreenY - 12 && my < sidebarScreenY + this.handler.upgradeSlotCount * 22 + 14;
-        if (inSidebar) return false;
+        // If either button is currently hovered, never treat as outside bounds
+        if (filterBtnHovered || voidBtnHovered) return false;
+        // Also cover the whole sidebar area to the left
+        if (mx < bgX && mx > bgX - 80) return false;
         return super.isClickOutsideBounds(mx, my, bgX, bgY);
     }
 
@@ -244,8 +364,30 @@ public class BackpackContainerScreen extends HandledScreen<BackpackContainer> {
                 this.handler.type, this.handler.blockPos);
             return true;
         }
-        // Tank panel interaction — 3 bars: water (left), lava (middle), XP (right)
+        // Sidebar buttons — filter and void, each independent
         int imx = (int) click.x(), imy = (int) click.y();
+        if (click.buttonInfo().getKeycode() == 0) {
+            // Filter button — visible regardless of void upgrade
+            if (hasFilterUpgrade()) {
+                // Primary: hover state from last render frame
+                // Fallback: direct coordinate check using same formula as render
+                boolean hasVoid = hasVoidUpgrade();
+                int fbX = sidebarScreenX - 3;
+                int fbY = hasVoid ? sidebarScreenY - 56 : sidebarScreenY - 32;
+                if (filterBtnHovered || (imx >= fbX - 2 && imx < fbX + 26 && imy >= fbY - 2 && imy < fbY + 22)) {
+                    openFilterScreen();
+                    return true;
+                }
+            }
+        }
+        if (hasVoidUpgrade() && click.buttonInfo().getKeycode() == 0) {
+            if (voidBtnHovered) {
+                openVoidFilterScreen();
+                return true;
+            }
+        }
+
+        // Tank panel interaction — 3 bars: water (left), lava (middle), XP (right)
         if (ArcaneBackpacks.TANK_COMPONENT != null) {
             int slot = this.handler.bagSlot;
             ItemStack bp2 = getBackpackForTank();
@@ -256,7 +398,7 @@ public class BackpackContainerScreen extends HandledScreen<BackpackContainer> {
                 int barW = 10;
                 int barGap = 3;
                 int totalBarsW = barW * 3 + barGap * 2;
-                int barsX = sidebarScreenX - totalBarsW - 4;
+                int barsX = sidebarScreenX - totalBarsW - 8;
                 int barsY = sidebarTankY;
 
                 int btn = click.buttonInfo().getKeycode();
@@ -324,7 +466,7 @@ public class BackpackContainerScreen extends HandledScreen<BackpackContainer> {
         int barW  = 10;
         int barGap = 3;
         int totalBarsW = barW * 3 + barGap * 2;
-        int barsX = sidebarScreenX - totalBarsW - 4;
+        int barsX = sidebarScreenX - totalBarsW - 8;
         int barsY = sidebarTankY;
 
         // ── Water bar ──
@@ -425,4 +567,125 @@ public class BackpackContainerScreen extends HandledScreen<BackpackContainer> {
         }, net.minecraft.text.Style.EMPTY);
         return sb.toString();
     }
+    @Override
+    public void removed() {
+        super.removed();
+        // Populate preview cache so tooltip works without reopening
+        BackpackContainer c = this.handler;
+        if (c != null && c.inventory != null) {
+            java.util.List<net.minecraft.item.ItemStack> snap = new java.util.ArrayList<>();
+            for (int i = 0; i < c.inventory.size(); i++) {
+                snap.add(c.inventory.getStack(i).copy());
+            }
+            PreviewCache.put(c.inventory.getInventoryIndex(), snap);
+        }
+    }
+
+
+    @Override
+    protected void drawMouseoverTooltip(DrawContext ctx, int x, int y) {
+        net.minecraft.screen.slot.Slot slot = this.focusedSlot;
+        if (slot != null && !slot.getStack().isEmpty()
+                && slot.getStack().getItem() instanceof com.abytzu.arcanebackpacks.BackpackItem bp) {
+
+            ArcaneBackpacksConfig cfg = ArcaneBackpacksConfig.get();
+            boolean show = cfg.previewEnabled && (cfg.previewAlwaysOn || isShiftHeld());
+
+            if (show) {
+                Integer invId = slot.getStack().get(com.abytzu.arcanebackpacks.BackpackItem.INVENTORY_ID);
+                java.util.List<net.minecraft.item.ItemStack> preview = invId != null ? PreviewCache.get(invId) : null;
+                if (preview == null) preview = java.util.Collections.emptyList();
+
+                // Get the standard tooltip lines as Text
+                java.util.List<net.minecraft.text.Text> lines = slot.getStack().getTooltip(
+                    net.minecraft.item.Item.TooltipContext.create(this.client != null ? this.client.world : null),
+                    this.client != null ? this.client.player : null,
+                    net.minecraft.item.tooltip.TooltipType.Default.BASIC);
+
+                // Wrap our grid as TooltipData and pass via Optional
+                com.abytzu.arcanebackpacks.client.BackpackTooltipData data =
+                    new com.abytzu.arcanebackpacks.client.BackpackTooltipData(
+                        preview, bp.getType().getColumns(), bp.getType());
+                ctx.drawTooltip(this.textRenderer, lines, java.util.Optional.of(data), x, y);
+                return;
+            }
+        }
+        super.drawMouseoverTooltip(ctx, x, y);
+    }
+
+    private static boolean isShiftHeld() {
+        long win = net.minecraft.client.MinecraftClient.getInstance().getWindow().getHandle();
+        return org.lwjgl.glfw.GLFW.glfwGetKey(win, org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_SHIFT)  == org.lwjgl.glfw.GLFW.GLFW_PRESS
+            || org.lwjgl.glfw.GLFW.glfwGetKey(win, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_SHIFT) == org.lwjgl.glfw.GLFW.GLFW_PRESS;
+    }
+
+
+    /** True when a Void or Advanced Void upgrade is in any upgrade slot (reads from handler — always synced). */
+    private boolean hasFilterUpgrade() {
+        for (int i = 0; i < this.handler.upgradeSlotCount; i++) {
+            if (this.handler.upgradeSlotStart + i >= this.handler.slots.size()) continue;
+            net.minecraft.item.ItemStack us =
+                this.handler.slots.get(this.handler.upgradeSlotStart + i).getStack();
+            if (us.getItem() == UpgradeRegistry.FILTER_UPGRADE
+                    || us.getItem() == UpgradeRegistry.FILTER_UPGRADE_ADVANCED)
+                return true;
+        }
+        return false;
+    }
+
+    private boolean hasFilterUpgradeAdvanced() {
+        for (int i = 0; i < this.handler.upgradeSlotCount; i++) {
+            if (this.handler.upgradeSlotStart + i >= this.handler.slots.size()) continue;
+            if (this.handler.slots.get(this.handler.upgradeSlotStart + i).getStack()
+                    .getItem() == UpgradeRegistry.FILTER_UPGRADE_ADVANCED) return true;
+        }
+        return false;
+    }
+
+    private boolean hasVoidUpgrade() {
+        for (int i = 0; i < this.handler.upgradeSlotCount; i++) {
+            if (this.handler.upgradeSlotStart + i >= this.handler.slots.size()) continue;
+            net.minecraft.item.ItemStack us =
+                this.handler.slots.get(this.handler.upgradeSlotStart + i).getStack();
+            if (us.getItem() == UpgradeRegistry.VOID_UPGRADE
+                    || us.getItem() == UpgradeRegistry.VOID_UPGRADE_ADVANCED)
+                return true;
+        }
+        return false;
+    }
+
+    /** Opens the VoidFilterScreen for the current backpack. */
+    private void openFilterScreen() {
+        if (this.client == null) return;
+        boolean advanced = hasFilterUpgradeAdvanced(); // scan slots directly — no stale component
+        int slots = advanced
+            ? com.abytzu.arcanebackpacks.upgrade.FilterSettings.ADVANCED_SLOTS
+            : com.abytzu.arcanebackpacks.upgrade.FilterSettings.BASIC_SLOTS;
+        // Prefer cached settings (client-side) over backpack item lookup
+        // because server sync may not have arrived yet when screen is reopened
+        com.abytzu.arcanebackpacks.upgrade.FilterSettings current =
+            com.abytzu.arcanebackpacks.screen.FilterScreen.lastSaved != null
+            ? com.abytzu.arcanebackpacks.screen.FilterScreen.lastSaved
+            : getBackpackItemStack().getOrDefault(
+                com.abytzu.arcanebackpacks.BackpackItem.FILTER_SETTINGS,
+                advanced ? com.abytzu.arcanebackpacks.upgrade.FilterSettings.EMPTY_ADVANCED
+                         : com.abytzu.arcanebackpacks.upgrade.FilterSettings.EMPTY_BASIC);
+        this.client.setScreen(new com.abytzu.arcanebackpacks.screen.FilterScreen(
+            getBackpackItemStack(), this.handler.bagSlot, slots, current));
+    }
+
+    private void openVoidFilterScreen() {
+        net.minecraft.item.ItemStack bp = getBackpackItemStack();
+        com.abytzu.arcanebackpacks.upgrade.BackpackUpgrades upg = UpgradeRegistry.getUpgrades(bp);
+        boolean advanced = upg.has(UpgradeType.VOID_UPGRADE_ADVANCED);
+        com.abytzu.arcanebackpacks.upgrade.VoidSettings vs = bp.get(BackpackItem.VOID_SETTINGS);
+        if (vs == null) vs = advanced
+            ? com.abytzu.arcanebackpacks.upgrade.VoidSettings.EMPTY_ADVANCED
+            : com.abytzu.arcanebackpacks.upgrade.VoidSettings.EMPTY_BASIC;
+        int slots = advanced
+            ? com.abytzu.arcanebackpacks.upgrade.VoidSettings.ADVANCED_SLOTS
+            : com.abytzu.arcanebackpacks.upgrade.VoidSettings.BASIC_SLOTS;
+        this.client.setScreen(new VoidFilterScreen(this, bp, this.handler.bagSlot, vs, slots));
+    }
+
 }

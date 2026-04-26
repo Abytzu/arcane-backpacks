@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OBO",
+    "BVB",
+    "OBO"
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "B": "minecraft:blaze_powder",
+    "V": "minecraft:lava_bucket"
+  },
+  "result": {
+    "id": "arcanebackpacks:void_upgrade",
+    "count": 1
+  }
+}

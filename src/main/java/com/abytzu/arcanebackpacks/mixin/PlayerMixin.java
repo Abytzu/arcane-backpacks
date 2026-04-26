@@ -68,4 +68,5 @@ public class PlayerMixin implements ArcaneBackpacksPlayer {
 
     @Override
     public List<ItemStack> getBackpacks() { return this.backpacks; }
+
 }

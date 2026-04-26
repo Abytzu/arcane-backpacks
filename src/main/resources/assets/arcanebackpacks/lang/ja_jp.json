@@ -7,5 +7,11 @@
   "item.arcanebackpacks.diamondbackpack": "ダイヤのバックパック",
   "item.arcanebackpacks.obsidianbackpack": "黒曜石のバックパック",
   "gui.arcanebackpacks.title": "バックパック名",
-  "gui.arcanebackpacks.name": "バックパック名:"
+  "gui.arcanebackpacks.name": "バックパック名:",
+  "item.arcanebackpacks.magnet_upgrade": "Magnet Upgrade",
+  "item.arcanebackpacks.void_upgrade": "Void Upgrade",
+  "arcanebackpacks.upgrade.magnet_upgrade.desc": "Pulls nearby items into the backpack",
+  "arcanebackpacks.upgrade.void_upgrade.desc": "Destroys items that overflow",
+  "item.arcanebackpacks.void_upgrade_advanced": "Advanced Void Upgrade",
+  "arcanebackpacks.upgrade.void_upgrade_advanced.desc": "16 filter slots, voids matching items"
 }

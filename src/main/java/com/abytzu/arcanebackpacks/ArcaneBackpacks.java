@@ -132,7 +132,13 @@ public class ArcaneBackpacks implements ModInitializer {
         Registry.register(Registries.DATA_COMPONENT_TYPE,
             Identifier.of(MOD_ID, "inventory_id"), BackpackItem.INVENTORY_ID);
         Registry.register(Registries.DATA_COMPONENT_TYPE,
+            Identifier.of(MOD_ID, "preview_items"), BackpackItem.PREVIEW_ITEMS);
+        Registry.register(Registries.DATA_COMPONENT_TYPE,
             Identifier.of(MOD_ID, "icon"), BackpackItem.ICON_ITEM);
+        Registry.register(Registries.DATA_COMPONENT_TYPE,
+            Identifier.of(MOD_ID, "void_settings"), BackpackItem.VOID_SETTINGS);
+        Registry.register(Registries.DATA_COMPONENT_TYPE,
+            Identifier.of(MOD_ID, "filter_settings"), BackpackItem.FILTER_SETTINGS);
 
         TANK_COMPONENT = Registry.register(
             Registries.DATA_COMPONENT_TYPE,
@@ -197,6 +203,16 @@ public class ArcaneBackpacks implements ModInitializer {
         CHANNEL.registerMessage(PacketUpgrade.class, PacketUpgrade::new, true);
         CHANNEL.registerMessage(PacketTankInteract.class, PacketTankInteract::new, true);
         CHANNEL.registerMessage(PacketTankSync.class, PacketTankSync::new, true);
+        CHANNEL.registerMessage(com.abytzu.arcanebackpacks.packets.PacketQuickTransfer.class,
+            com.abytzu.arcanebackpacks.packets.PacketQuickTransfer::new, true);
+        CHANNEL.registerMessage(com.abytzu.arcanebackpacks.packets.PacketInventorySync.class,
+            com.abytzu.arcanebackpacks.packets.PacketInventorySync::new, true);
+        CHANNEL.registerMessage(com.abytzu.arcanebackpacks.packets.PacketFilterSettings.class,
+            com.abytzu.arcanebackpacks.packets.PacketFilterSettings::new, true);
+        CHANNEL.registerMessage(com.abytzu.arcanebackpacks.packets.PacketVoidSettings.class,
+            com.abytzu.arcanebackpacks.packets.PacketVoidSettings::new, false);
+        CHANNEL.registerMessage(com.abytzu.arcanebackpacks.packets.PacketToggleMagnet.class,
+            com.abytzu.arcanebackpacks.packets.PacketToggleMagnet::new, false);
 
         BackpackStorageManager.registerEventListeners();
         // Register Fabric FluidStorage API on placed backpack block entities
@@ -216,6 +232,8 @@ public class ArcaneBackpacks implements ModInitializer {
         );
 
         UpgradeTickHandler.register();
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.register(
+            s -> com.abytzu.arcanebackpacks.upgrade.MagnetState.clear());
 
         // Register Trinkets drop callback for keep-on-death support
         if (FabricLoader.getInstance().isModLoaded("trinkets")) {
@@ -232,6 +250,11 @@ public class ArcaneBackpacks implements ModInitializer {
             entries.add(UpgradeRegistry.STACK_TIER_4.getDefaultStack());
             entries.add(UpgradeRegistry.STACK_OMEGA.getDefaultStack());
             entries.add(UpgradeRegistry.REFILL_UPGRADE.getDefaultStack());
+                entries.add(UpgradeRegistry.MAGNET_UPGRADE.getDefaultStack());
+                entries.add(UpgradeRegistry.VOID_UPGRADE.getDefaultStack());
+                entries.add(UpgradeRegistry.VOID_UPGRADE_ADVANCED.getDefaultStack());
+                entries.add(UpgradeRegistry.FILTER_UPGRADE.getDefaultStack());
+                entries.add(UpgradeRegistry.FILTER_UPGRADE_ADVANCED.getDefaultStack());
             entries.add(UpgradeRegistry.TANK_UPGRADE.getDefaultStack());
             entries.add(UpgradeRegistry.TANK_UPGRADE_2.getDefaultStack());
             entries.add(UpgradeRegistry.TANK_UPGRADE_3.getDefaultStack());
